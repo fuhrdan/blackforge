@@ -1,0 +1,8 @@
+{
+  "name": "hash_manifest",
+  "version": "0.1.0",
+  "entry": "plugin.py",
+  "capabilities": ["fs.read"],
+  "tools": [{"name": "manifest", "capability": "fs.read", "handler": "manifest",
+             "description": "Emit a sorted sha256 manifest for a directory tree"}]
+}

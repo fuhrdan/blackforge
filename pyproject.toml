@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blackforge"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Autonomous security research, forensics and engineering platform"
+dependencies = [
+  "fastapi==0.115.6", "uvicorn[standard]==0.34.0", "pydantic==2.10.4",
+  "pydantic-settings==2.7.0", "httpx==0.28.1", "python-multipart==0.0.20",
+  "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "pytest-asyncio==0.25.0", "ruff==0.8.4", "mypy==1.13.0", "pip-audit==2.7.3"]
+native = ["maturin>=1.7"]
+
+[project.scripts]
+blackforge = "blackforge.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["blackforge*"]
+
+[tool.setuptools.package-data]
+blackforge = ["db/migrations/*.sql", "tools/rules/*.yar", "web/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "B", "S", "UP"]

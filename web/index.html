@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKFORGE</title><link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<aside id="nav">
+  <h1>BLACK<span>FORGE</span></h1>
+  <button data-view="tasks">Tasks</button><button data-view="findings">Findings</button>
+  <button data-view="approvals">Approvals <em id="approval-badge"></em></button>
+  <button data-view="knowledge">Knowledge</button><button data-view="system">System</button>
+  <button data-view="plugins">Plugins</button>
+  <footer><span id="conn">disconnected</span></footer>
+</aside>
+<main>
+  <section id="view-tasks" class="view active">
+    <div class="row"><input id="target" placeholder="target path">
+      <input id="requirement" placeholder="requirement">
+      <select id="kind"><option>auto</option><option>reverse</option><option>forensics</option>
+        <option>audit</option><option>deps</option><option>docs</option><option>infra</option>
+        <option>develop</option></select>
+      <button id="launch">Launch</button></div>
+    <div id="tasks" class="grid"></div>
+  </section>
+  <section id="view-findings" class="view"><div id="findings"></div></section>
+  <section id="view-approvals" class="view"><div id="approvals"></div></section>
+  <section id="view-knowledge" class="view">
+    <div class="row"><input id="kq" placeholder="search knowledge"><button id="ksearch">Search</button></div>
+    <div id="knowledge"></div></section>
+  <section id="view-system" class="view"><pre id="system"></pre></section>
+  <section id="view-plugins" class="view"><div id="plugins"></div></section>
+  <section id="view-detail" class="view"><h2 id="dt-title"></h2><div id="steps"></div>
+    <pre id="terminal"></pre><div id="dt-findings"></div></section>
+</main>
+<script src="/static/app.js"></script></body></html>

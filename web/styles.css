@@ -1,0 +1,36 @@
+:root{--bg:#0a0d12;--panel:#111721;--line:#1e2836;--fg:#c6d3e2;--dim:#5d7085;
+--acc:#25d0a4;--warn:#e8b341;--crit:#e8544a;--high:#e8743a;--med:#e8b341;--low:#4a8fe8}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--fg);
+font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+#nav{width:190px;flex:0 0 190px;background:var(--panel);border-right:1px solid var(--line);
+padding:16px;display:flex;flex-direction:column;gap:4px}
+#nav h1{font-size:15px;letter-spacing:.14em;margin:0 0 16px}
+#nav h1 span{color:var(--acc)}
+#nav button{background:none;border:0;color:var(--dim);text-align:left;padding:7px 8px;
+border-radius:4px;cursor:pointer;font:inherit}
+#nav button:hover{background:#17202c;color:var(--fg)}
+#nav footer{margin-top:auto;font-size:11px;color:var(--dim)}
+.ok{color:var(--acc)}
+main{flex:1;padding:20px;overflow:auto}
+.view{display:none}.view.active{display:block}
+.row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+input,select,button{background:#0e141c;border:1px solid var(--line);color:var(--fg);
+padding:8px 10px;border-radius:4px;font:inherit}
+input{flex:1;min-width:160px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;cursor:pointer}
+.card header{display:flex;justify-content:space-between;margin-bottom:6px}
+.state{font-size:11px;text-transform:uppercase;color:var(--dim)}
+.state.running{color:var(--warn)}.state.done{color:var(--acc)}.state.failed{color:var(--crit)}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:8px;
+border-left:2px solid var(--line);margin-bottom:6px;background:var(--panel)}
+.step.done{border-color:var(--acc)}.step.failed{border-color:var(--crit)}
+.step pre{grid-column:1/-1;margin:4px 0 0;color:var(--dim);white-space:pre-wrap;
+max-height:140px;overflow:auto}
+.finding{border-left:3px solid var(--dim);padding:8px 12px;margin-bottom:8px;background:var(--panel)}
+.finding.high{border-color:var(--high)}.finding.critical{border-color:var(--crit)}
+.finding.medium{border-color:var(--med)}.finding.low{border-color:var(--low)}
+.finding pre{margin:4px 0 0;color:var(--dim);white-space:pre-wrap}
+pre{white-space:pre-wrap;word-break:break-word}

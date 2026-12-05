@@ -1,0 +1,14 @@
+services:
+  blackforge:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    ports: ["127.0.0.1:8787:8787"]
+    environment: [BF_HOST=0.0.0.0, BF_SANDBOX=docker, BF_LLM_PROVIDER=none]
+    volumes: ["bf-home:/data", "/var/run/docker.sock:/var/run/docker.sock"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: unless-stopped
+  sandbox-image:
+    build: { context: .., dockerfile: docker/sandbox/Dockerfile.sandbox }
+    image: blackforge-sandbox:0.1.0
+    command: ["true"]
+volumes: { bf-home: {} }
